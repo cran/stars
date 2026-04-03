@@ -372,8 +372,8 @@ by</p>
 <span id="cb2-20"><a href="#cb2-20" tabindex="-1"></a><span class="do">## [73] transmute         write_stars      </span></span>
 <span id="cb2-21"><a href="#cb2-21" tabindex="-1"></a><span class="do">## see &#39;?methods&#39; for accessing help and source code</span></span></code></pre></div>
 <p>We will work with a three-band section of a landsat image:</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">system.file</span>(<span class="st">&quot;tif/L7_ETMs.tif&quot;</span>, <span class="at">package =</span> <span class="st">&quot;stars&quot;</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>    read_stars <span class="ot">-&gt;</span> x</span>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">system.file</span>(<span class="st">&quot;tif/L7_ETMs.tif&quot;</span>, <span class="at">package =</span> <span class="st">&quot;stars&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>    <span class="fu">read_stars</span>() <span class="ot">-&gt;</span> x</span>
 <span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>x</span>
 <span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="do">## stars object with 3 dimensions and 1 attribute</span></span>
 <span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="do">## attribute(s):</span></span>
@@ -388,7 +388,7 @@ by</p>
 <h2><code>slice</code></h2>
 <p><code>slice</code> slices a sub-array out of the cube; this is done
 by specifying the dimension on which to act, and the slice number.</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>x <span class="sc">%&gt;%</span> <span class="fu">slice</span>(band, <span class="dv">6</span>) <span class="ot">-&gt;</span> x6</span>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>x <span class="sc">|&gt;</span> <span class="fu">slice</span>(band, <span class="dv">6</span>) <span class="ot">-&gt;</span> x6</span>
 <span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>x6</span>
 <span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="do">## stars object with 2 dimensions and 1 attribute</span></span>
 <span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="do">## attribute(s):</span></span>
@@ -405,7 +405,7 @@ along the slice dimension.</p>
 <h2><code>filter</code></h2>
 <p>Similar to <code>slice</code>, <code>filter</code> selects on
 dimensions but evaluates their values rather than their index: in</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>x <span class="sc">%&gt;%</span> <span class="fu">filter</span>(x <span class="sc">&gt;</span> <span class="dv">289000</span>, x <span class="sc">&lt;</span> <span class="dv">291000</span>, band <span class="sc">&gt;</span> <span class="dv">3</span>) <span class="ot">-&gt;</span> x7</span>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>x <span class="sc">|&gt;</span> <span class="fu">filter</span>(x <span class="sc">&gt;</span> <span class="dv">289000</span>, x <span class="sc">&lt;</span> <span class="dv">291000</span>, band <span class="sc">&gt;</span> <span class="dv">3</span>) <span class="ot">-&gt;</span> x7</span>
 <span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>x7</span>
 <span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="do">## stars object with 3 dimensions and 1 attribute</span></span>
 <span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="do">## attribute(s):</span></span>
@@ -429,7 +429,7 @@ objects, using regular <code>[</code> selection or using
 <div id="pull" class="section level2">
 <h2><code>pull</code></h2>
 <p><code>pull</code> pulls out an array from a stars object:</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>x <span class="sc">%&gt;%</span> <span class="fu">pull</span>(<span class="dv">1</span>) <span class="ot">-&gt;</span> x8</span>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>x <span class="sc">|&gt;</span> <span class="fu">pull</span>(<span class="dv">1</span>) <span class="ot">-&gt;</span> x8</span>
 <span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="fu">class</span>(x8)</span>
 <span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="do">## [1] &quot;array&quot;</span></span>
 <span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="fu">dim</span>(x8)</span>
@@ -438,7 +438,7 @@ objects, using regular <code>[</code> selection or using
 </div>
 <div id="mutate" class="section level2">
 <h2><code>mutate</code></h2>
-<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>x <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">band2 =</span> <span class="dv">2</span> <span class="sc">*</span> L7_ETMs.tif) <span class="ot">-&gt;</span> x2 </span>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>x <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">band2 =</span> <span class="dv">2</span> <span class="sc">*</span> L7_ETMs.tif) <span class="ot">-&gt;</span> x2 </span>
 <span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>x2</span>
 <span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="do">## stars object with 3 dimensions and 2 attributes</span></span>
 <span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="do">## attribute(s):</span></span>
@@ -454,7 +454,7 @@ objects, using regular <code>[</code> selection or using
 <div id="select" class="section level2">
 <h2><code>select</code></h2>
 <p><code>select</code> selects an attribute, or a set of attributes:</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>x2 <span class="sc">%&gt;%</span> <span class="fu">select</span>(band2) <span class="ot">-&gt;</span> x9</span>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>x2 <span class="sc">|&gt;</span> <span class="fu">select</span>(band2) <span class="ot">-&gt;</span> x9</span>
 <span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>x9</span>
 <span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="do">## stars object with 3 dimensions and 1 attribute</span></span>
 <span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="do">## attribute(s):</span></span>

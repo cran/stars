@@ -349,8 +349,8 @@ vector and raster representations.</p>
 <div id="rasterizing-an-sf-vector-object" class="section level1">
 <h1>Rasterizing an <code>sf</code> vector object</h1>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(stars)</span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">system.file</span>(<span class="st">&quot;gpkg/nc.gpkg&quot;</span>, <span class="at">package =</span> <span class="st">&quot;sf&quot;</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>  <span class="fu">read_sf</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">system.file</span>(<span class="st">&quot;gpkg/nc.gpkg&quot;</span>, <span class="at">package =</span> <span class="st">&quot;sf&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>  <span class="fu">read_sf</span>() <span class="sc">|&gt;</span></span>
 <span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>  <span class="fu">st_transform</span>(<span class="dv">32119</span>) <span class="ot">-&gt;</span> nc</span>
 <span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>nc<span class="sc">$</span>dens <span class="ot">=</span> nc<span class="sc">$</span>BIR79 <span class="sc">/</span> units<span class="sc">::</span><span class="fu">set_units</span>(<span class="fu">st_area</span>(nc), km<span class="sc">^</span><span class="dv">2</span>)</span>
 <span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>(<span class="at">nc.st =</span> <span class="fu">st_rasterize</span>(nc[<span class="st">&quot;dens&quot;</span>], <span class="at">dx =</span> <span class="dv">5000</span>, <span class="at">dy =</span> <span class="dv">5000</span>))</span>
@@ -506,7 +506,7 @@ coordinates of the cell center, the actual shape of a grid cell gets
 lost, and this may be a larger effect if grid cells are large or if the
 transformation is stronger non-linear.</p>
 <p>An example of the reprojection of the grid created above is</p>
-<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>nc.st <span class="sc">%&gt;%</span> <span class="fu">st_transform</span>(<span class="st">&quot;+proj=laea +lat_0=34 +lon_0=-60&quot;</span>) <span class="ot">-&gt;</span> nc.curv</span>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>nc.st <span class="sc">|&gt;</span> <span class="fu">st_transform</span>(<span class="st">&quot;+proj=laea +lat_0=34 +lon_0=-60&quot;</span>) <span class="ot">-&gt;</span> nc.curv</span>
 <span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>nc.curv</span>
 <span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a><span class="do">## stars object with 2 dimensions and 1 attribute</span></span>
 <span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a><span class="do">## attribute(s):</span></span>
@@ -532,10 +532,10 @@ but now in a curvilinear grid.</p>
 CRS, based on a (usually regular) grid in another CRS. We can do the
 transformation of the previous section by first creating a target
 grid:</p>
-<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>nc <span class="sc">%&gt;%</span> <span class="fu">st_transform</span>(<span class="st">&quot;+proj=laea +lat_0=34 +lon_0=-60&quot;</span>) <span class="sc">%&gt;%</span> <span class="fu">st_bbox</span>() <span class="sc">%&gt;%</span></span>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>nc <span class="sc">|&gt;</span> <span class="fu">st_transform</span>(<span class="st">&quot;+proj=laea +lat_0=34 +lon_0=-60&quot;</span>) <span class="sc">|&gt;</span> <span class="fu">st_bbox</span>() <span class="sc">|&gt;</span></span>
 <span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>    <span class="fu">st_as_stars</span>() <span class="ot">-&gt;</span> newgrid</span></code></pre></div>
 <p>and then warping the old raster to the new</p>
-<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>nc.st <span class="sc">%&gt;%</span> <span class="fu">st_warp</span>(newgrid) <span class="ot">-&gt;</span> nc.new</span>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>nc.st <span class="sc">|&gt;</span> <span class="fu">st_warp</span>(newgrid) <span class="ot">-&gt;</span> nc.new</span>
 <span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>nc.new </span>
 <span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a><span class="do">## stars object with 2 dimensions and 1 attribute</span></span>
 <span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="do">## attribute(s):</span></span>

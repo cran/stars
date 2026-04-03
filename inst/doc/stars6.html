@@ -397,11 +397,11 @@ st_warp in that case?</td>
 </div>
 <div id="cell-based-computation" class="section level2">
 <h2>Cell based computation</h2>
-<table style="width:100%;">
+<table>
 <colgroup>
-<col width="14%" />
-<col width="43%" />
-<col width="41%" />
+<col width="13%" />
+<col width="48%" />
+<col width="37%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -418,7 +418,7 @@ st_warp in that case?</td>
 </tr>
 <tr class="even">
 <td align="left">overlay</td>
-<td align="left">c(along = , …) %&gt;% st_apply(…)</td>
+<td align="left">c(along = , …) |&gt; st_apply(…)</td>
 <td align="left"></td>
 </tr>
 <tr class="odd">
@@ -463,7 +463,7 @@ st_warp in that case?</td>
 </tr>
 <tr class="odd">
 <td align="left">stackApply</td>
-<td align="left">{[ ] , slice, filter} %&gt;% st_apply</td>
+<td align="left">{[ ] , slice, filter} |&gt; st_apply(…)</td>
 <td align="left"></td>
 </tr>
 <tr class="even">
@@ -652,7 +652,7 @@ of <code>gdalwarp</code></td>
 </tr>
 <tr class="even">
 <td align="left">summary</td>
-<td align="left">print, summary(as.vector(. %&gt;% pull))</td>
+<td align="left">print, summary(as.vector(. |&gt; pull()))</td>
 <td align="left"></td>
 </tr>
 <tr class="odd">
@@ -667,7 +667,7 @@ of <code>gdalwarp</code></td>
 </tr>
 <tr class="odd">
 <td align="left">unique</td>
-<td align="left">unique(as.vector(. %&gt;% pull))</td>
+<td align="left">unique(as.vector(. |&gt; pull()))</td>
 <td align="left"></td>
 </tr>
 <tr class="even">
@@ -701,12 +701,12 @@ of <code>gdalwarp</code></td>
 </tr>
 <tr class="even">
 <td align="left">getValuesBlock</td>
-<td align="left">{[ ] , slice, filter} %&gt;% pull</td>
+<td align="left">{[ ] , slice, filter} |&gt; pull()</td>
 <td align="left"></td>
 </tr>
 <tr class="odd">
 <td align="left">getValuesFocal</td>
-<td align="left">{[ ] , slice, filter} %&gt;% pull</td>
+<td align="left">{[ ] , slice, filter} |&gt; pull()</td>
 <td align="left"></td>
 </tr>
 <tr class="even">
@@ -978,8 +978,8 @@ dimension, or have another name</td>
 <table>
 <colgroup>
 <col width="10%" />
-<col width="42%" />
-<col width="47%" />
+<col width="43%" />
+<col width="45%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -1058,12 +1058,12 @@ dimension, or have another name</td>
 </tr>
 <tr class="even">
 <td align="left">validCol</td>
-<td align="left">col %&gt;% between(st_dimensions(.)<span class="math inline">\(x\)</span>from, st_dimensions(.)<span class="math inline">\(x\)</span>to)</td>
+<td align="left">col |&gt; between(st_dimensions(.)<span class="math inline">\(x\)</span>from, st_dimensions(.)<span class="math inline">\(x\)</span>to)</td>
 <td align="left">raster columns are not always named ‘x’</td>
 </tr>
 <tr class="odd">
 <td align="left">validRow</td>
-<td align="left">row %&gt;% between(st_dimensions(.)<span class="math inline">\(y\)</span>from, st_dimensions(.)<span class="math inline">\(y\)</span>to)</td>
+<td align="left">row |&gt; between(st_dimensions(.)<span class="math inline">\(y\)</span>from, st_dimensions(.)<span class="math inline">\(y\)</span>to)</td>
 <td align="left">raster columns are not always named ‘y’</td>
 </tr>
 <tr class="even">

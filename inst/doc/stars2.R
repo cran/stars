@@ -128,13 +128,13 @@ write_stars(s3, fn3)
 (r1 = read_stars(c(fn1, fn2, fn3), proxy = TRUE))
 
 ## ----eval=TRUE----------------------------------------------------------------
-st_as_stars(r1) %>%
-  merge() %>%
+st_as_stars(r1) |>
+  merge() |>
   plot(breaks = "equal", text_values = TRUE, text_color = 'orange', axes = TRUE)
 
 ## ----eval=TRUE----------------------------------------------------------------
-st_as_stars(r1[,2:4,2:4]) %>%
-  merge() %>%
+st_as_stars(r1[,2:4,2:4]) |>
+  merge() |>
   plot(breaks = "equal", text_values = TRUE, text_color = 'orange', axes = TRUE)
 
 ## -----------------------------------------------------------------------------
@@ -166,20 +166,20 @@ write_stars(s5, fn5)
 write_stars(s6, fn6) 
 (r2 = read_stars(c(fn4, fn5, fn6), proxy = TRUE))
 
-st_as_stars(r2) %>%
-  merge() %>%
+st_as_stars(r2) |>
+  merge() |>
   plot(breaks = "equal", text_values = TRUE, text_color = 'orange', axes = TRUE)
-st_as_stars(r2[,2:4,2:4]) %>%
-  merge() %>%
+st_as_stars(r2[,2:4,2:4]) |>
+  merge() |>
   plot(breaks = "equal", text_values = TRUE, text_color = 'orange', axes = TRUE)
 
 ## ----eval=TRUE----------------------------------------------------------------
 (r3 = read_stars(c(fn6, fn5, fn4), proxy = TRUE))
 
-st_as_stars(r3) %>%
-  merge() %>%
+st_as_stars(r3) |>
+  merge() |>
   plot(breaks = "equal", text_values = TRUE, text_color = 'orange', axes = TRUE)
-st_as_stars(r3[,2:6,3:6]) %>%
-  merge() %>%
+st_as_stars(r3[,2:6,3:6]) |>
+  merge() |>
   plot(breaks = "equal", text_values = TRUE, text_color = 'orange', axes = TRUE)
 

@@ -1,5 +1,5 @@
 
-R Under development (unstable) (2026-02-12 r89409 ucrt) -- "Unsuffered Consequences"
+R version 4.6.0 alpha (2026-03-28 r89737 ucrt)
 Copyright (C) 2026 The R Foundation for Statistical Computing
 Platform: x86_64-w64-mingw32/x64
 
@@ -44,8 +44,8 @@ time    1 12     NA     NA   Date 1999-01-31,...,1999-12-31
 x       1 81    -85  0.125     NA                      NULL [x]
 y       1 33  37.12 -0.125     NA                      NULL [y]
 > 
-> raw %>%
-+   st_apply(MARGIN = c("x", "y"), FUN = foo, idx = timeline) %>%
+> raw |>
++   st_apply(MARGIN = c("x", "y"), FUN = foo, idx = timeline) |>
 +   st_set_dimensions("foo", st_dimensions(raw)["time"])
 stars object with 3 dimensions and 2 attributes
 attribute(s):
@@ -60,4 +60,4 @@ y       1 33  37.12 -0.125     NA                      NULL [y]
 > 
 > proc.time()
    user  system elapsed 
-   2.09    0.26    2.29 
+   1.10    0.20    1.29 

@@ -1,5 +1,5 @@
 
-R Under development (unstable) (2026-02-12 r89409 ucrt) -- "Unsuffered Consequences"
+R version 4.6.0 alpha (2026-03-28 r89737 ucrt)
 Copyright (C) 2026 The R Foundation for Statistical Computing
 Platform: x86_64-w64-mingw32/x64
 
@@ -91,4 +91,4 @@ In st_crop.stars(l, b) : st_crop: bounding boxes of x and y do not overlap
 > 
 > proc.time()
    user  system elapsed 
-   4.60    0.64    5.25 
+   3.01    0.31    3.31 

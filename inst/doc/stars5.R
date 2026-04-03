@@ -7,8 +7,8 @@ ev = TRUE
 
 ## -----------------------------------------------------------------------------
 library(stars)
-system.file("gpkg/nc.gpkg", package = "sf") %>%
-  read_sf() %>%
+system.file("gpkg/nc.gpkg", package = "sf") |>
+  read_sf() |>
   st_transform(32119) -> nc
 nc$dens = nc$BIR79 / units::set_units(st_area(nc), km^2)
 (nc.st = st_rasterize(nc["dens"], dx = 5000, dy = 5000))
@@ -43,16 +43,16 @@ x.sf = st_xy2sfc(x, as_points = TRUE)
 x.sf
 
 ## -----------------------------------------------------------------------------
-nc.st %>% st_transform("+proj=laea +lat_0=34 +lon_0=-60") -> nc.curv
+nc.st |> st_transform("+proj=laea +lat_0=34 +lon_0=-60") -> nc.curv
 nc.curv
 plot(nc.curv, border = NA, graticule = TRUE)
 
 ## -----------------------------------------------------------------------------
-nc %>% st_transform("+proj=laea +lat_0=34 +lon_0=-60") %>% st_bbox() %>%
+nc |> st_transform("+proj=laea +lat_0=34 +lon_0=-60") |> st_bbox() |>
 	st_as_stars() -> newgrid
 
 ## -----------------------------------------------------------------------------
-nc.st %>% st_warp(newgrid) -> nc.new
+nc.st |> st_warp(newgrid) -> nc.new
 nc.new 
 plot(nc.new)
 

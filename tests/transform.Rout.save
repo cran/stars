@@ -1,5 +1,5 @@
 
-R Under development (unstable) (2026-02-12 r89409 ucrt) -- "Unsuffered Consequences"
+R version 4.6.0 alpha (2026-03-28 r89737 ucrt)
 Copyright (C) 2026 The R Foundation for Statistical Computing
 Platform: x86_64-w64-mingw32/x64
 
@@ -53,7 +53,7 @@ sheared raster with parameters: -5 -5
 +   (x__ = st_transform_proj(x, st_crs(4326)))
 +   print(all.equal(x_,x__,check.attributes = FALSE))
 + }
-Linking to liblwgeom 3.0.0beta1 r16016, GEOS 3.13.1, PROJ 9.7.0
+Linking to liblwgeom 3.0.0beta1 r16016, GEOS 3.14.1, PROJ 9.7.1
 
 Attaching package: 'lwgeom'
 
@@ -75,4 +75,4 @@ Error in st_transform_proj.stars(st_as_stars(list(m = matrix(1, 10, 10))),  :
 > 
 > proc.time()
    user  system elapsed 
-   1.42    0.25    1.65 
+   0.81    0.15    0.95 

@@ -31,7 +31,8 @@ print.stars_proxy = function(x, ..., n = 1e5, nfiles = 10, simplify = TRUE) {
 	print(st_dimensions(x), ...)
 	if (!is.null(attr(x, "call_list"))) {
 		cat("call_list:\n")
-		print(unlist(attr(x, "call_list")))
+		l = attr(x, "call_list")
+		print(lapply(l, `attr<-`, ".Environment", NULL))
 		cat("This object has pending lazy operations: dimensions as printed may not reflect this.\n")
 	}
 }
@@ -371,7 +372,9 @@ process_call_list = function(x, cl, envir = new.env(), downsample = 0) {
 		# so we need to do that for other args too: https://github.com/r-spatial/stars/issues/390 :
 		if ("e2" %in% names(env) && inherits(env$e2, "stars_proxy")) # binary ops: also fetch the second arg
 			env$e2 = st_as_stars(env$e2, downsample = downsample)
-		x = eval(cl[[i]], env, parent.frame())
+		if ("i" %in% names(env) && inherits(env$i, "stars_proxy")) # binary ops: also fetch the second arg
+			env$i = st_as_stars(env$i, downsample = downsample)
+		x = eval(cl[[i]], env)
 		env$downsample = old_downsample
 	}
 	x
@@ -428,15 +431,15 @@ is.na.stars_proxy = function(x) {
 
 #' @name stars_subset
 #' @export
-"[<-.stars_proxy" = function(x, i, downsample = 0, value) {
+"[<-.stars_proxy" = function(x, i, ..., downsample = 0, value) {
 	# https://stackoverflow.com/questions/9965577/copy-move-one-environment-to-another
-	# copy the environment, to avoid side effect later on:
+	# deep copy the environment, to avoid side effect later on:
 	# FIXME: to investigate - should this be done to env in every call to collect()?
-	env = as.environment(as.list(environment(), all.names = TRUE)) # copies
-	parent.env(env) = parent.env(environment())
-	collect(x, match.call(), "[<-", c("x", "i", "value", "downsample"), env)
+	e = environment()
+	# parent not the calling frame but the package namespace:
+	env = list2env(as.list(e, all.names = TRUE), parent = parent.env(e))
+	collect(x, match.call(), "[<-", c("x", "i", "value"), env)
 }
-
 
 #' @export
 split.stars_proxy = function(x, ...) {
@@ -464,7 +467,6 @@ merge.stars_proxy = function(x, y, ..., name = "attributes") {
 			resolutions = attr(x, "resolutions"))
 	}
 }
-
 
 #' @export
 "[.stars_proxy" = function(x, i = TRUE, ..., drop = FALSE, crop = TRUE) {
@@ -623,6 +625,11 @@ predict.stars_proxy = function(object, model, ...) {
 	structure(y, class = class(x))
 }
 
+#' @name st_normalize
+#' @param domain ignored
+#' @param x object of class `stars` or `stars_proxy`
+#' @param ... ignored
+#' @details the `stars_proxy` method does nothing, but raises an error when a raster does not start at cell (1,1)
 #' @export
 st_normalize.stars_proxy = function(x, domain = c(0, 0, 1, 1), ...) {
 	stopifnot(all(domain == c(0,0,1,1)))
