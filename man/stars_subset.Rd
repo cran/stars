@@ -27,7 +27,7 @@ st_flip(x, which = 1)
 
 \item{value}{array of dimensions equal to those in \code{x}, or a vector or value that will be recycled to such an array}
 
-\item{drop}{logical; if \code{TRUE}, degenerate dimensions (with only one value) are dropped}
+\item{drop}{logical or character; if \code{TRUE}, degenerate dimensions (with only one value) are dropped; if \code{character} name(s) of the degenerate dimension(s) to drop}
 
 \item{crop}{logical; if \code{TRUE} and parameter \code{i} is a spatial geometry (\code{sf} or \code{sfc}) object, the extent (bounding box) of the result is cropped to match the extent of \code{i} using \link{st_crop}. Cropping curvilinear grids is not supported.}
 
@@ -52,7 +52,7 @@ x[,,,1:3] # select bands
 x[,1:100,100:200,] # select x and y by range
 x["L7_ETMs.tif"] # select attribute
 xy = structure(list(x = c(293253.999046018, 296400.196497684), y = c(9113801.64775462,
-9111328.49619133)), .Names = c("x", "y"))
+9111328.49619133)), names = c("x", "y"))
 pts = st_as_sf(data.frame(do.call(cbind, xy)), coords = c("x", "y"), crs = st_crs(x))
 image(x, axes = TRUE)
 plot(st_as_sfc(st_bbox(pts)), col = NA, add = TRUE)

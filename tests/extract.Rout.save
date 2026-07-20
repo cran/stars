@@ -1,5 +1,5 @@
 
-R version 4.6.0 alpha (2026-03-28 r89737 ucrt)
+R Under development (unstable) (2026-07-18 r90277 ucrt) -- "Unsuffered Consequences"
 Copyright (C) 2026 The R Foundation for Statistical Computing
 Platform: x86_64-w64-mingw32/x64
 
@@ -42,7 +42,7 @@ X2    1 99      0     1 FALSE [y]
 > # Extract - 'st_extract'
 > y = st_extract(r, pnt)
 > 
-> # check there are NA's:
+> # check there are NAs:
 > any(is.na(x))
 [1] TRUE
 > # Compare
@@ -146,4 +146,4 @@ X2    1 99      0     1 FALSE [y]
 > 
 > proc.time()
    user  system elapsed 
-   0.65    0.14    0.78 
+   0.60    0.18    0.78 

@@ -1,5 +1,5 @@
 
-R version 4.6.0 alpha (2026-03-28 r89737 ucrt)
+R Under development (unstable) (2026-07-18 r90277 ucrt) -- "Unsuffered Consequences"
 Copyright (C) 2026 The R Foundation for Statistical Computing
 Platform: x86_64-w64-mingw32/x64
 
@@ -116,4 +116,4 @@ X2    1  5      1     2 FALSE [y]
 > 
 > proc.time()
    user  system elapsed 
-   0.67    0.10    0.71 
+   0.54    0.17    0.70 
