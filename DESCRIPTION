@@ -1,6 +1,6 @@
 Package: stars
 Title: Spatiotemporal Arrays, Raster and Vector Data Cubes
-Version: 0.7-3
+Version: 0.7-4
 Authors@R: 
     c(person(given = "Edzer",
              family = "Pebesma",
@@ -33,7 +33,7 @@ URL: https://r-spatial.github.io/stars/,
 BugReports: https://github.com/r-spatial/stars/issues/
 Additional_repositories: https://cran.uni-muenster.de/pebesma/
 LazyData: true
-Depends: R (>= 4.1.0), abind, sf (>= 1.0-19)
+Depends: R (>= 4.1.0), abind, sf (>= 1.1-3)
 Imports: methods, parallel, rlang, units
 Suggests: Cairo, CFtime (>= 1.7.1), classInt (>= 0.4-1), clue, covr,
         cubble (>= 0.3.0), cubelyr, digest, dplyr (>= 0.7-0),
@@ -53,9 +53,9 @@ Collate: 'aggregate.R' 'cf.R' 'cubble.R' 'datasets.R' 'dimensions.R'
         'read.R' 'rotate.R' 'sample.R' 'sf.R' 'spacetime.R'
         'spatstat.R' 'sp.R' 'stars.R' 'subset.R' 'tidyverse.R' 'tile.R'
         'transform.R' 'values.R' 'warp.R' 'write.R' 'xts.R'
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.1
 NeedsCompilation: no
-Packaged: 2026-07-20 14:44:20 UTC; edzer
+Packaged: 2026-11-30 14:03:44 UTC; edzer
 Author: Edzer Pebesma [aut, cre] (ORCID:
     <https://orcid.org/0000-0001-8049-7069>),
   Michael Sumner [ctb] (ORCID: <https://orcid.org/0000-0002-2471-7511>),
@@ -65,4 +65,4 @@ Author: Edzer Pebesma [aut, cre] (ORCID:
   Krzysztof Dyba [ctb] (ORCID: <https://orcid.org/0000-0002-8614-3816>)
 Maintainer: Edzer Pebesma <edzer.pebesma@uni-muenster.de>
 Repository: CRAN
-Date/Publication: 2026-07-20 21:00:02 UTC
+Date/Publication: 2026-11-30 16:00:02 UTC

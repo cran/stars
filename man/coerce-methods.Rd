@@ -4,9 +4,21 @@
 \alias{as}
 \alias{coerce,stars,Raster-method}
 \alias{coerce,stars_proxy,Raster-method}
-\alias{coerce,stars,Terra-method}
+\alias{coerce,stars,SpatRaster-method}
 \alias{coerce,stars_proxy,Terra-method}
 \title{Coerce stars object into a RasterLayer, RasterBrick, or SpatRaster}
+\usage{
+\S4method{coerce}{stars,Raster}(from, to = "Raster", strict = TRUE)
+
+\S4method{coerce}{stars,SpatRaster}(from, to = "SpatRaster", strict = TRUE)
+}
+\arguments{
+\item{from}{object of class `stars`}
+
+\item{to}{to object}
+
+\item{strict}{logical}
+}
 \value{
 RasterLayer or RasterBrick
 

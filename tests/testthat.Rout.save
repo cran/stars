@@ -1,0 +1,34 @@
+
+R Under development (unstable) (2026-11-17 r90926 ucrt) -- "Unsuffered Consequences"
+Copyright (C) 2026 The R Foundation for Statistical Computing
+Platform: x86_64-w64-mingw32/x64
+
+R is free software and comes with ABSOLUTELY NO WARRANTY.
+You are welcome to redistribute it under certain conditions.
+Type 'license()' or 'licence()' for distribution details.
+
+R is a collaborative project with many contributors.
+Type 'contributors()' for more information and
+'citation()' on how to cite R or R packages in publications.
+
+Type 'demo()' for some demos, 'help()' for on-line help, or
+'help.start()' for an HTML browser interface to help.
+Type 'q()' to quit R.
+
+> ## load dependencies
+> library(testthat)
+> suppressPackageStartupMessages(library(stars))
+> 
+> ## test package
+> test_check("stars")
+[ FAIL 0 | WARN 1 | SKIP 4 | PASS 92 ]
+
+══ Skipped tests (4) ═══════════════════════════════════════════════════════════
+• On CRAN (4): 'test-OpenStreetMap.R:2:3', 'test-ncdf.R:1:1',
+  'test-ncproxy.R:1:1', 'test-rectilinear.R:89:3'
+
+[ FAIL 0 | WARN 1 | SKIP 4 | PASS 92 ]
+> 
+> proc.time()
+   user  system elapsed 
+  18.62    1.51   20.31 

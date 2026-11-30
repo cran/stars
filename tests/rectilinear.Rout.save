@@ -1,5 +1,5 @@
 
-R Under development (unstable) (2026-07-18 r90277 ucrt) -- "Unsuffered Consequences"
+R Under development (unstable) (2026-11-17 r90926 ucrt) -- "Unsuffered Consequences"
 Copyright (C) 2026 The R Foundation for Statistical Computing
 Platform: x86_64-w64-mingw32/x64
 
@@ -76,4 +76,4 @@ y    1  4 FALSE [2,3),...,[5,8) [y]
 > 
 > proc.time()
    user  system elapsed 
-   1.04    0.17    1.21 
+   1.04    0.32    1.37 
